@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==== HERO ART + SHIMMER (SAFE BLOCK) ==== */
+/* Base (clamped) dimensions for the hero image container */
+:root{
+  --ball-d: 28.9%;
+  --ball-right: -2.8%;
+  --ball-top: 19.4%;
+}
+
+/* Hero art container locked to right, scales smoothly */
+.hero-art-wrap{
+  position: absolute;
+  right: 0;
+  top: -54px;
+  width: clamp(1200px, 78vw, 1600px);
+  pointer-events: none;
+  z-index: 1;
+}
+.hero-art-img{ width:100%; height:auto; display:block; }
+
+/* Circular shimmer that overlays the disco ball */
+.ball-gloss{
+  position:absolute;
+  width:var(--ball-d);
+  aspect-ratio:1/1;
+  right:var(--ball-right);
+  top:var(--ball-top);
+  border-radius:9999px;
+  pointer-events:none;
+  z-index:5;
+  overflow:hidden;
+}
+.ball-gloss::after{
+  content:"";
+  position:absolute;
+  inset:-10%;
+  background:linear-gradient(130deg, rgba(255,255,255,0) 35%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 65%);
+  background-size:200% 200%;
+  animation:dpd-shimmer 3.75s linear infinite;
+  mix-blend-mode:screen;
+  filter:blur(1px);
+}
+@keyframes dpd-shimmer{
+  0%{ background-position:-200% 0; }
+  100%{ background-position:200% 0; }
+}
+
+/* Extra tuning bands so the circle stays seated on the ball */
+@media (min-width:1280px) and (max-width:1536px){
+  :root{ --ball-d:28.9%; --ball-right:-3.0%; --ball-top:19.6%; }
+}
+@media (max-width:1280px){
+  :root{ --ball-d:30.2%; --ball-right:-1.6%; --ball-top:19.0%; }
+}
+@media (max-width:1024px){
+  :root{ --ball-d:31.2%; --ball-right:-1.2%; --ball-top:20.0%; }
+}
+@media (max-width:640px){
+  :root{ --ball-d:28.8%; --ball-right:-4.2%; --ball-top:24.2%; }
+}
+
+/* Allow turning shimmer off by putting class="no-shimmer" on <body> */
+.no-shimmer .ball-gloss{ display:none !important; }
+/* ==== END HERO ART + SHIMMER ==== */
